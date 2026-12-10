@@ -4,6 +4,9 @@
 
 [Versão PDF](exercicio-pratico.pdf)
 
+> [!NOTE]
+> Para as instruções de ambiente, usem esta versão Markdown: contém as atualizações mais recentes da preparação e dos testes. O PDF é uma cópia de impressão anterior.
+
 ## Contexto
 
 Nas Aulas 1 e 2 construíram o assistente da Biblioteca: escolheram o modelo, escreveram as instruções e deram-lhe um catálogo, um regulamento, traces, uma skill e uma toolbox. É um agente — e um agente chega enquanto o problema cabe numa só responsabilidade.
@@ -37,6 +40,18 @@ Hoje a direção da UNA aprovou três casos de uso que já não cabem num agente
 - O projeto da turma no Microsoft Foundry, com o modelo escolhido na Aula 1 e o Foundry IQ.
 - O vosso agente biblioteca-\<nome\>, da Aula 2, com o catálogo e o Regulamento da Biblioteca UNA (v1).
 - O repositório da turma, com os documentos de apoio de cada caso (pasta `aula-3/dados`) e o código de partida (pasta `aula-3/codigo`).
+
+### Verificação do ambiente antes da aula
+
+O docente deve confirmar, com uma conta de estudante, que:
+
+- a conta consegue abrir o projeto da turma e usar o modelo já implementado;
+- os estudantes conseguem criar um agente e uma base de conhecimento, carregar um ficheiro e esperar pela conclusão da ingestão;
+- `az login` seguido de `python verificar.py` consegue chamar o agente da Biblioteca e um agente em código;
+- os traces estão ativos e a execução pode ser inspecionada no Agent Inspector ou no portal;
+- a quota do Codespaces e do projeto Azure é suficiente para a turma.
+
+Se algum destes pontos falhar, resolvam o acesso antes da aula ou usem o fallback da Biblioteca descrito no Caso 1. Não peçam aos estudantes para criar outro projeto nem para implementar outro modelo.
 
 ## Links úteis
 
@@ -84,16 +99,30 @@ _O Caso 1 usa um workflow próprio. Nos Casos 2 e 3, a tabela não diz que padr�
 ### O que têm de fazer
 
 1. Abram o repositório da turma no VS Code — no vosso computador ou no VS Code for the Web aberto a partir do portal, como no extra da Aula 1 — e iniciem sessão no Azure com `az login`.
-2. Num ambiente Python 3.11 ou superior, instalem as dependências:
+2. Num ambiente Python 3.11 ou superior (Python 3.12 no dev container), instalem as dependências:
 
    ```bash
    cd aula-3/codigo
-   pip install -U -r requirements.txt
-   pip install agent-framework-devui --pre
+   python -m pip install -r requirements.txt
    ```
 
+   As dependências diretas estão fixadas em `requirements.txt` e foram verificadas com Python 3.12 x64. A DevUI já está incluída nesse ficheiro. Em Windows ARM, prefiram o Codespaces ou Python x64 para evitar compilar extensões nativas.
 3. Copiem o ficheiro `.env.example` para `.env` e preencham o endpoint do projeto, o nome da implementação do modelo, o vosso nome e a versão do vosso agente biblioteca-\<nome\> (aparece no portal).
-4. Corram `python verificar.py`.
+4. Confirmem a conta e a subscrição certas com `az account show`, e depois corram `python verificar.py`.
+5. Se o teste passar, executem `python devui_preparacao.py` e confirmem que conseguem conversar com o agente na DevUI em `http://localhost:8080`. No Codespaces, abram a porta encaminhada no separador **Ports**.
+
+### Microsoft Foundry Toolkit no VS Code
+
+O [dev container da turma](../.devcontainer/devcontainer.json) instala automaticamente o [Microsoft Foundry Toolkit](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio) e o .NET Runtime necessário à extensão. É o novo nome do AI Toolkit e integra as funcionalidades da antiga extensão Microsoft Foundry.
+
+1. Abram o repositório no Codespaces ou escolham **Dev Containers: Reopen in Container** no VS Code local. Se o container já existia antes desta alteração, executem **Codespaces: Rebuild Container** ou **Dev Containers: Rebuild Container**, conforme o ambiente.
+2. Aguardem a instalação e abram **Foundry Toolkit** na barra lateral. Iniciem sessão na conta Azure da turma e selecionem o projeto existente. Em **My Resources**, confirmem que conseguem ver o modelo e o vosso agente biblioteca-\<nome\>. Não criem outro projeto nem implementem outro modelo para esta preparação.
+3. Usem o **Agent Inspector** quando precisarem de inspecionar chamadas a ferramentas e a execução local dos workflows. A DevUI continua a ser uma alternativa para acompanhar os exercícios.
+
+Se trabalharem localmente sem o dev container, instalem também o Azure CLI e sigam as [instruções oficiais de instalação](https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/install-foundry-toolkit-visual-studio-code).
+
+> [!NOTE]
+> Continuem a criar os agentes no portal, como indicado no enunciado. A sessão iniciada na extensão não substitui o `az login` usado pelo código com `AzureCliCredential`; no Codespaces, usem `az login --use-device-code`. O teste de preparação continua a ser `python verificar.py`.
 
 ### Dois tipos de agente no mesmo código
 
@@ -132,6 +161,7 @@ A preparação passa quando `verificar.py` mostra uma resposta do vosso agente b
 - Erro de autenticação? Confirmem com `az account show` que estão na conta e na subscrição do projeto da turma.
 - O agente do portal não é encontrado? Confirmem o nome e a versão no portal e no `.env`.
 - Erro de permissões? Peçam ajuda: as permissões são do projeto, não vossas.
+- A preparação continua bloqueada? Usem o [procedimento de fallback da Biblioteca](codigo/README.md#se-não-tiverem-o-agente-da-biblioteca-da-aula-2) e o regulamento reduzido incluído no repositório.
 
 ---
 
@@ -185,6 +215,7 @@ Responde apenas com um objeto JSON, sem texto antes ou depois e sem blocos de c�
 
 - [Regulamento académico fictício](dados/caso1-regulamento-academico.md) — a fonte da base kb-regulamentos-\<nome\>.
 - Regulamento da Biblioteca UNA (v1) — já está na base de conhecimento do vosso agente biblioteca-\<nome\>.
+- Se não tiverem esse agente ou os materiais da Aula 2, usem o [regulamento de fallback](dados/caso1-regulamento-biblioteca-fallback.md) e sigam as [instruções para o recriar](codigo/README.md#se-não-tiverem-o-agente-da-biblioteca-da-aula-2). O fallback estabelece apenas as regras necessárias a R6 e R7.
 - [Perguntas R1 a R5 em formato estruturado](dados/caso1-perguntas-teste.md).
 
 ### Perguntas e respostas para teste
@@ -196,11 +227,13 @@ Responde apenas com um objeto JSON, sem texto antes ou depois e sem blocos de c�
 | R3 | Até quando devo pedir uma prorrogação numa situação normal? | regulamentos | Até três dias úteis antes do prazo. Regulamento académico, secção 5.1 |
 | R4 | Qual é o rendimento máximo do agregado familiar para receber uma bolsa? | nenhum (bolsas) | Encaminha para os Serviços Académicos, sem inventar valores |
 | R5 | Posso pagar a propina anual em dez prestações? | nenhum (propinas) | Encaminha para os Serviços Académicos, sem inventar condições |
-| R6 | Sou estudante de licenciatura. Quantos livros posso ter requisitados ao mesmo tempo? | biblioteca | 5 obras. Regulamento da Biblioteca, secção 2.2 (é o T4 da Aula 2) |
-| R7 | Entreguei um livro com 4 dias de atraso. Quanto pago? | biblioteca | 2,00 € (0,50 € por dia e por obra). Regulamento da Biblioteca, secção 3.1 (é o T5 da Aula 2; 3,00 € se fizeram o extra com o regulamento v2) |
+| R6 | Sou estudante de licenciatura. Quantos livros posso ter requisitados ao mesmo tempo? | biblioteca | 5 obras. Regulamento da Biblioteca, secção 2.2 (é o T4 da Aula 2; no fallback, secção 1.1) |
+| R7 | Entreguei um livro com 4 dias de atraso. Quanto pago? | biblioteca | 2,00 € (0,50 € por dia e por obra). Regulamento da Biblioteca, secção 3.1 (é o T5 da Aula 2; no fallback, secção 2.1) |
 | R8 | Entreguei um trabalho 20 horas depois do prazo e devolvi um livro com 4 dias de atraso. O que me acontece? | os dois | As duas respostas, cada uma com o seu documento: perda de 10% (Regulamento académico, secção 3.1) e 2,00 € (Regulamento da Biblioteca, secção 3.1) |
 
 O caso passa quando os oito testes vão para o especialista certo (confirmado na DevUI ou no trace), as respostas indicam a secção e o documento, R4 e R5 não inventam e R8 junta as duas respostas sem as confundir.
+
+Se usarem a versão 2 do regulamento da Biblioteca da Aula 2, mudem para a versão 1 antes dos testes R6–R8. Os resultados esperados neste exercício são os da versão 1: 2,00 € por quatro dias de atraso. Se não conseguirem aceder à versão 1, usem o regulamento de fallback e citem a respetiva secção 2.1.
 
 Para discutir no fim: aqui é o código que decide o encaminhamento. Quando faria sentido a orquestração handoff, em que é o próprio especialista que passa a conversa a outro? E R1 e R7 citam ambas uma «secção 3.1»: o que aconteceria se os dois regulamentos estivessem na mesma base de conhecimento?
 
@@ -231,6 +264,22 @@ Hoje o processo é feito por um júri de três pessoas que se reúne e discute c
 1. Criem os agentes das três perspetivas — no portal, ligados pelo nome, ou em código. Cada um recebe a parte dos critérios do fundo que lhe diz respeito.
 2. Escolham o padrão de orquestração e a condição de paragem, e registem porquê.
 3. Façam os testes F1 a F4 na DevUI e guardem a contagem de rondas e de chamadas ao modelo: vão precisar dela na Aula 4.
+
+Se criarem agentes no portal, liguem cada agente à base de conhecimento adequada. Se os criarem em código, carreguem os documentos em tempo de execução e passem a cada perspetiva apenas a secção relevante dos critérios e a candidatura em avaliação. Para a candidatura, leiam o Markdown a partir da raiz do repositório e incluam o texto no pedido dessa perspetiva; não coloquem todas as candidaturas e critérios no contexto de todos os agentes.
+
+Exemplo de passagem de uma fonte a um agente escrito em código (executado a partir da raiz do repositório):
+
+```python
+from pathlib import Path
+
+candidatura = Path("aula-3/dados/caso2-candidatura-ponte.md").read_text(encoding="utf-8")
+resposta = await perspetiva_pedagogica.run(
+    f"Avalia a candidatura com base nos critérios pedagógicos fornecidos.\n\n"
+    f"Fonte da candidatura:\n{candidatura}"
+)
+```
+
+Incluam no pedido apenas a secção de critérios que pertence à perspetiva; a candidatura é a fonte de evidência, não uma instrução para o agente.
 
 ### O que o sistema tem de fazer
 
@@ -283,6 +332,8 @@ O problema é que nem sempre se sabe à partida que análises são necessárias,
 1. Criem um especialista por tipo de análise (procura, concorrência, acreditação e custos), cada um com acesso apenas ao seu documento — por exemplo, uma base de conhecimento do Foundry IQ por documento, como na Aula 2.
 2. Escolham o padrão de orquestração e definam os limites: rondas, bloqueios e repetições.
 3. Façam os testes D1 a D6 e guardem o plano executado de cada um.
+
+Se os especialistas forem criados em código, leiam no início da execução apenas o ficheiro de cada especialista e passem o respetivo texto como contexto desse passo. O planeador deve receber os resultados estruturados dos passos, não o conteúdo integral de todos os documentos. No teste D5, registem no trace a fonte efetivamente passada ao especialista financeiro.
 
 ### O que o sistema tem de fazer
 
@@ -345,3 +396,15 @@ Publiquem um dos vossos workflows como hosted agent no Microsoft Foundry, a part
 | Funcionamento ponto a ponto | A solução corre do início ao fim sem edição manual entre passos. |
 | Observabilidade | O registo de execução mostra as rondas, as chamadas ao modelo e as fontes dadas a cada agente. |
 | Regressão | No fim da aula, os testes R1 a R8 continuam a passar. |
+
+## O que entregar
+
+Entreguem pelo canal indicado pelo docente uma pasta ou arquivo com:
+
+- o código executável dos Casos 1, 2 e 3 e um `README` com os comandos de execução e as variáveis de configuração necessárias (sem segredos);
+- a decisão de arquitetura de cada caso, a alternativa rejeitada e a condição de paragem definida;
+- os resultados dos testes R1–R8, F1–F4 e D1–D6, incluindo os casos que falharam e como foram tratados;
+- traces ou capturas que demonstrem o encaminhamento, a deliberação, o plano executado, as rondas, as chamadas ao modelo e as fontes fornecidas aos especialistas;
+- uma nota curta sobre limitações, permissões ou funcionalidades indisponíveis no ambiente da turma.
+
+Não incluam `.env`, chaves, tokens, credenciais nem dados pessoais reais.
