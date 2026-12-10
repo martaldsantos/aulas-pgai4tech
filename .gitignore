@@ -1,0 +1,17 @@
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editores e sistema
+.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
