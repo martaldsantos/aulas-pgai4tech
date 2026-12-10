@@ -1,0 +1,4 @@
+agent-framework-core==1.27.0
+agent-framework-openai==1.18.2
+python-dotenv==1.2.4
+pydantic==2.14.4

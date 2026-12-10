@@ -9,6 +9,8 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
+aula-3/implementação/codigo/resultados/
+aula-3/from scratch/resultados/
 
 # Editores e sistema
 .vscode/settings.json
