@@ -8,7 +8,7 @@
       "tabCompletions": false
     }
   },
-  "postCreateCommand": "python -m pip install -r 'aula-3/implementação/codigo/requirements.txt'",
+  "postCreateCommand": "python -m pip install -r aula-3/requirements.txt",
   "customizations": {
     "vscode": {
       "extensions": [
