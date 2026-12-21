@@ -39,7 +39,7 @@ A triagem não consulta as bases. Cada especialista recebe apenas a sua fonte.
    cd aula-3
    ```
 
-2. Copiem `.env.example` para `.env` e preencham as credenciais fornecidas:
+2. Copiem o ficheiro `.env.example` para `.env` e preencham as credenciais fornecidas:
 
    ```dotenv
    FOUNDRY_PROJECT_ENDPOINT=<endpoint-do-projeto>
@@ -51,13 +51,15 @@ A triagem não consulta as bases. Cada especialista recebe apenas a sua fonte.
 
    Não partilhem nem adicionem credenciais ao repositório.
 
+Os passos 3 e 4 são opcionais para quem já sabe trabalhar com aplicações. Se ainda não tiverem essa experiência, podem saltar diretamente para o passo 5.
+
 3. Iniciem o servidor:
 
    ```bash
    python workflow-una.py
    ```
 
-4. Enviem um pedido misto:
+4. Mantenham o servidor a correr no primeiro terminal. Abram um segundo terminal, sem fechar o primeiro, e enviem um pedido misto:
 
    ```bash
    curl -sS -H "Content-Type: application/json" \
@@ -77,7 +79,7 @@ O pedido misto deve consultar o especialista de avaliação e o especialista da 
 
 ## Publicar como Hosted Agent
 
-O nome do Hosted Agent será **UnaGPT**. Podem publicar o workflow com:
+5. Podem publicar o workflow com:
 
 ```bash
 python publicar_una.py
@@ -85,7 +87,7 @@ python publicar_una.py
 
 O ficheiro [publicar_una.py](publicar_una.py) envia o código e as duas bases de conhecimento no pacote, mas nunca envia o `.env` ou os segredos. A publicação requer credenciais, permissões e confirmação do docente.
 
-Depois da publicação, testem o Hosted Agent no **Agent Playground** do projeto Foundry. Enviem primeiro o pedido misto completo e observem as várias etapas internas do workflow:
+Depois da publicação, acedam ao [Microsoft Foundry](https://ai.azure.com) e abram o projeto correspondente. No **Agent Playground** do projeto, testem o Hosted Agent. Enviem primeiro o pedido misto completo e observem as várias etapas internas do workflow:
 
 ```text
 Entreguei um trabalho 20 horas depois do prazo e devolvi um livro com 4 dias de atraso. O que me acontece?
