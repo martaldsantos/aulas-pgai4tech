@@ -10,13 +10,9 @@ O sistema recebe uma pergunta, separa os pedidos por categoria e consulta apenas
 
 ## Aula 4 — Agentes em produção: avaliação, segurança, dados pessoais e custos
 
-**Enunciado:** [exercicio-pratico.md](aula-4/exercicio-pratico.md) · [PDF](aula-4/exercicio-pratico.pdf)
+Comecem pelo [enunciado prático da Aula 4](aula-4/Exercicio%20Pratico%20-%20Agente%20com%20Guardrails,%20Avaliacao%20e%20Tracing.pdf). Nesta aula, levam um agente para um cenário de utilização em produção e analisam como avaliar a qualidade das respostas, aplicar guardrails, proteger dados pessoais e controlar custos.
 
-| Parte | Documento | Markdown | PDF |
-|---|---|---|---|
-| 1 — Medir | Conjunto de avaliação (e o ficheiro [.jsonl](aula-4/dados/avaliacao-regulamentos.jsonl) para carregar no portal) | [md](aula-4/dados/avaliacao-regulamentos.md) | [pdf](aula-4/dados/avaliacao-regulamentos.pdf) |
-| 2 — Proteger | Candidatura: TutorIA 24/7 | [md](aula-4/dados/caso2-candidatura-tutoria.md) | [pdf](aula-4/dados/caso2-candidatura-tutoria.pdf) |
-| 3 — Dados pessoais | Mensagens com dados pessoais fictícios | [md](aula-4/dados/mensagens-dados-pessoais.md) | [pdf](aula-4/dados/mensagens-dados-pessoais.pdf) |
+O exercício inclui um conjunto de avaliação de bolsas, um conjunto de mensagens para testar o comportamento do agente e o script [registos.py](aula-4/registos.py) para apoiar a geração e consulta dos registos usados nas atividades.
 
 ## Preparação
 
