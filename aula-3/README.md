@@ -30,12 +30,13 @@ A triagem não consulta as bases. Cada especialista recebe apenas a sua fonte.
 
 ## Preparar e executar
 
-1. A partir de `aula-3`, criem e ativem o ambiente virtual:
+1. A partir da raiz do repositório, criem e ativem o ambiente virtual, instalem as dependências e entrem em `aula-3`:
 
    ```bash
-   python -m venv ../../.venv-aula3-una
-   source ../../.venv-aula3-una/bin/activate
-   python -m pip install -r requirements-una.txt
+   python -m venv .venv-aula3-una
+   source .venv-aula3-una/bin/activate
+   python -m pip install -r aula-3/requirements-una.txt
+   cd aula-3
    ```
 
 2. Copiem `.env.example` para `.env` e preencham as credenciais fornecidas:
