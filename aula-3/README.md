@@ -30,7 +30,11 @@ A triagem não consulta as bases. Cada especialista recebe apenas a sua fonte.
 
 ## Preparar e executar
 
-1. A partir da raiz do repositório, criem e ativem o ambiente virtual, instalem as dependências e entrem em `aula-3`:
+1. Abram este repositório no GitHub Codespaces através do botão:
+
+   [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=martaldsantos/aulas-pgai4tech)
+
+2. A partir da raiz do repositório, criem e ativem o ambiente virtual, instalem as dependências e entrem em `aula-3`:
 
    ```bash
    python -m venv .venv-aula3-una
@@ -39,7 +43,7 @@ A triagem não consulta as bases. Cada especialista recebe apenas a sua fonte.
    cd aula-3
    ```
 
-2. Copiem o ficheiro `.env.example` para `.env` e preencham as credenciais fornecidas:
+3. Copiem o ficheiro `.env.example` para `.env` e preencham as credenciais fornecidas:
 
    ```dotenv
    FOUNDRY_PROJECT_ENDPOINT=<endpoint-do-projeto>
@@ -51,15 +55,15 @@ A triagem não consulta as bases. Cada especialista recebe apenas a sua fonte.
 
    Não partilhem nem adicionem credenciais ao repositório.
 
-Os passos 3 e 4 são opcionais para quem já sabe trabalhar com aplicações. Se ainda não tiverem essa experiência, podem saltar diretamente para o passo 5.
+Os passos 4 e 5 são opcionais para quem já sabe trabalhar com aplicações. Se ainda não tiverem essa experiência, podem saltar diretamente para o passo 6.
 
-3. Iniciem o servidor:
+4. Iniciem o servidor:
 
    ```bash
    python workflow-una.py
    ```
 
-4. Mantenham o servidor a correr no primeiro terminal. Abram um segundo terminal, sem fechar o primeiro, e enviem um pedido misto:
+5. Mantenham o servidor a correr no primeiro terminal. Abram um segundo terminal, sem fechar o primeiro, e enviem um pedido misto:
 
    ```bash
    curl -sS -H "Content-Type: application/json" \
@@ -79,7 +83,7 @@ O pedido misto deve consultar o especialista de avaliação e o especialista da 
 
 ## Publicar como Hosted Agent
 
-5. Podem publicar o workflow com:
+6. Podem publicar o workflow com:
 
 ```bash
 python publicar_una.py
@@ -91,6 +95,12 @@ Depois da publicação, acedam ao [Microsoft Foundry](https://ai.azure.com) e ab
 
 ```text
 Entreguei um trabalho 20 horas depois do prazo e devolvi um livro com 4 dias de atraso. O que me acontece?
+```
+
+Em seguida, testem também esta pergunta para confirmar que o fluxo de avaliação funciona:
+
+```text
+Entreguei um trabalho 20h depois do prazo, o que devo fazer?
 ```
 
 Confiram também pelo menos uma rota fixa e uma recusa:
